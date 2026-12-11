@@ -1,0 +1,9 @@
+{
+  "routerMap": [
+    {
+      "name": "SonicoreSongs",
+      "pageSourceFile": "src/main/ets/pages/SonicoreSongs.ets",
+      "buildFunction": "SonicoreSongsBuilder"
+    }
+  ]
+}
