@@ -173,9 +173,10 @@ export struct SonicoreUser {
       const result = await new photoAccessHelper.PhotoViewPicker().select(options);
       const uri = result.photoUris[0];
       if (!uri || revision !== this.profileRevision || !this.avatarPreviewShown) { return; }
-      const file = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
+      const file: fileIo.File = await fileIo.open(uri, fileIo.OpenMode.READ_ONLY);
       let draft: image.PixelMap;
       try {
+        if (revision !== this.profileRevision || !this.avatarPreviewShown) { return; }
         const source = image.createImageSource(file.fd);
         try {
           const info = await source.getImageInfo();
@@ -188,7 +189,7 @@ export struct SonicoreUser {
           await source.release();
         }
       } finally {
-        fileIo.closeSync(file);
+        await fileIo.close(file);
       }
       if (revision !== this.profileRevision || !this.avatarPreviewShown) {
         await draft.release();
